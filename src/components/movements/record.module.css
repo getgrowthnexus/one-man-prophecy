@@ -12,19 +12,24 @@
 }
 
 /*
- * Only rendered while the ledger is unfilled. The seal is carrying a hairline
- * here, not body copy — §5.1 allows it exactly one.
+ * The open ledger — what the section is before the first claim resolves. It
+ * sits under the same full-bleed hairline the rows use and inherits the same
+ * draw-and-lift mechanic, so movement IV reads as a ledger with nothing in it
+ * rather than as a section that failed to load.
  */
-.warning {
+.open {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2.25rem) var(--pad);
+}
+
+.openLine {
   max-width: var(--measure-body);
   margin: 0;
-  border-left: 1px solid var(--color-seal);
-  padding-left: 1rem;
   font-family: var(--font-mono);
   font-size: var(--text-meta);
-  line-height: 1.7;
+  line-height: 1.9;
   letter-spacing: 0.06em;
-  color: var(--color-bone);
+  color: var(--color-bone-dim);
 }
 
 /* --- the rows ------------------------------------------------------------- */
@@ -113,7 +118,8 @@
 
   .date,
   .claim,
-  .outcome {
+  .outcome,
+  .openLine {
     animation: lift linear both;
     animation-timeline: view();
     animation-range: entry 12% entry 78%;

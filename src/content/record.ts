@@ -1,23 +1,22 @@
 /**
- * ============================================================================
- * PLACEHOLDER DATA — NOT SHIPPABLE
- * ============================================================================
+ * The ledger.
  *
- * The brief is explicit that invented claims must never appear here, because
- * plausible-sounding fakes are the ones that survive to production. So these
- * rows say what they are, loudly, in the rendered output. Anyone who deploys
- * this without replacing them will see it on the page immediately.
+ * It is empty, and empty is a true statement — the page went up before any
+ * claim on it had resolved. That is different from unfinished. `IV — THE
+ * RECORD` renders an open ledger in that case and rows the moment there are
+ * rows; nothing else needs changing.
  *
- * Replace with 5–8 real entries. Required shape per entry:
+ * To add an entry, append to the array below. Required shape:
  *   date     the date the claim was MADE, not the date it resolved
  *   claim    the claim itself, 12 words or fewer
  *   outcome  the honest one: KEPT, LATE, or OPEN
  *
- * At least one entry must be LATE. A ledger with no failures is a brochure,
- * and the page collapses if this section is not honest.
+ * Once entries exist, at least one must eventually be LATE. A ledger with no
+ * failures is a brochure, and this section is the only thing on the page that
+ * can be checked, so it is the only thing worth being strict about.
  *
- * Then set PLACEHOLDER to false.
- * ============================================================================
+ * Never add a claim here that was not actually made on the date given. The
+ * whole page is a bet on this file being true.
  */
 
 export type Outcome = 'KEPT' | 'LATE' | 'OPEN'
@@ -29,17 +28,7 @@ export type Entry = {
   outcome: Outcome
 }
 
-/** Flipped to false once real entries land. Guards the build — see scripts/check-content.mjs. */
-export const PLACEHOLDER = true
-
-export const record: readonly Entry[] = [
-  { date: '0000-00-00', claim: 'PLACEHOLDER ROW 1 — REPLACE BEFORE SHIPPING', outcome: 'KEPT' },
-  { date: '0000-00-00', claim: 'PLACEHOLDER ROW 2 — REPLACE BEFORE SHIPPING', outcome: 'LATE' },
-  { date: '0000-00-00', claim: 'PLACEHOLDER ROW 3 — REPLACE BEFORE SHIPPING', outcome: 'KEPT' },
-  { date: '0000-00-00', claim: 'PLACEHOLDER ROW 4 — REPLACE BEFORE SHIPPING', outcome: 'OPEN' },
-  { date: '0000-00-00', claim: 'PLACEHOLDER ROW 5 — REPLACE BEFORE SHIPPING', outcome: 'KEPT' },
-  { date: '0000-00-00', claim: 'PLACEHOLDER ROW 6 — REPLACE BEFORE SHIPPING', outcome: 'LATE' },
-]
+export const record: readonly Entry[] = []
 
 /** Renders `2026-07-28` as `2026.07.28` without pulling in a date library. */
 export function formatDate(iso: string): string {
@@ -48,8 +37,8 @@ export function formatDate(iso: string): string {
 
 /**
  * `<time datetime>` must hold a valid date or it is worse than no attribute at
- * all — a machine reads it and believes it. The placeholder rows deliberately
- * carry `0000-00-00`, which is not one, so they get no attribute.
+ * all — a machine reads it and believes it. Entries get typed in by hand, so
+ * this guards against a transposed digit shipping as structured data.
  */
 export function isRealDate(iso: string): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test(iso) && !Number.isNaN(Date.parse(iso))

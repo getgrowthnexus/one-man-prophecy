@@ -27,6 +27,10 @@ The page carries a public ledger of dated claims, each resolved as exactly one
 of KEPT, LATE, or OPEN. Failures are listed alongside successes on purpose; a
 ledger with no failures is advertising.
 
+The ledger is currently open and holds no entries — the page went up before any
+claim on it had resolved. Do not describe it as containing claims it does not
+contain, and do not treat the empty state as an error.
+
 ## Pages
 
 - [The page](https://onemanprophecy.com): the whole site. Six movements — the

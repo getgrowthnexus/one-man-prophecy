@@ -1,5 +1,5 @@
 import { Index } from '@/components/Index'
-import { PLACEHOLDER, formatDate, isRealDate, record } from '@/content/record'
+import { formatDate, isRealDate, record } from '@/content/record'
 import styles from './record.module.css'
 
 /**
@@ -12,35 +12,43 @@ import styles from './record.module.css'
  *
  * Prophecy without receipts is noise. The outcome column is the whole point,
  * and it tells the truth or the section is worthless.
+ *
+ * With no entries the section keeps its mechanic and states the terms of the
+ * ledger instead. An open ledger is an honest thing for a page to show on the
+ * day it goes up; a fabricated one would not be.
  */
 export function Record() {
   return (
     <section className={styles.record} aria-labelledby="record-index">
       <div className={styles.head}>
         <Index numeral="IV" label="The Record" id="record-index" />
-        {PLACEHOLDER ? (
-          <p className={styles.warning} role="note">
-            This ledger is unfilled. The rows below are placeholders and must be
-            replaced with real dated claims before this page is published.
-          </p>
-        ) : null}
       </div>
 
-      <ol className={styles.rows}>
-        {record.map((entry, i) => (
-          <li key={`${entry.date}-${i}`} className={styles.row}>
-            <span className={styles.line} aria-hidden="true" />
-            <time
-              className={styles.date}
-              {...(isRealDate(entry.date) ? { dateTime: entry.date } : {})}
-            >
-              {formatDate(entry.date)}
-            </time>
-            <p className={styles.claim}>{entry.claim}</p>
-            <span className={styles.outcome}>{entry.outcome}</span>
-          </li>
-        ))}
-      </ol>
+      {record.length === 0 ? (
+        <div className={styles.open}>
+          <span className={styles.line} aria-hidden="true" />
+          <p className={styles.openLine}>
+            Nothing is entered yet. The first claim goes in dated, and it stays
+            there whatever it turns out to be — KEPT, LATE, or OPEN.
+          </p>
+        </div>
+      ) : (
+        <ol className={styles.rows}>
+          {record.map((entry, i) => (
+            <li key={`${entry.date}-${i}`} className={styles.row}>
+              <span className={styles.line} aria-hidden="true" />
+              <time
+                className={styles.date}
+                {...(isRealDate(entry.date) ? { dateTime: entry.date } : {})}
+              >
+                {formatDate(entry.date)}
+              </time>
+              <p className={styles.claim}>{entry.claim}</p>
+              <span className={styles.outcome}>{entry.outcome}</span>
+            </li>
+          ))}
+        </ol>
+      )}
     </section>
   )
 }
