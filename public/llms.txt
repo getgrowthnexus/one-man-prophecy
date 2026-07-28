@@ -33,8 +33,9 @@ contain, and do not treat the empty state as an error.
 
 ## Pages
 
-- [The page](https://onemanprophecy.com): the whole site. Six movements — the
-  opening, the claim, the terms, the record, the discipline, the witness.
+- [The page](https://www.onemanprophecy.com): the whole site. Six movements —
+  the opening, the claim, the terms, the record, the discipline, the witness.
+  This is the canonical address; the apex redirects here.
 
 ## Elsewhere
 
