@@ -64,6 +64,14 @@ export const metadata: Metadata = {
     title: SITE_NAME,
     description: THESIS,
   },
+  /*
+   * Search Console ownership. Emitted as <meta name="google-site-verification">
+   * in <head>, which is where the console looks. Leave it in place after
+   * verification succeeds — removing it un-verifies the property.
+   */
+  verification: {
+    google: 'TYGzo7nVdYfSAE51kHTf0NB7uSkTMvSvEdKcYq4SFyE',
+  },
   robots: {
     index: true,
     follow: true,
