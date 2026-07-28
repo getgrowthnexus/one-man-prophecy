@@ -1,0 +1,9 @@
+<!-- The eclipse, as the favicon. A static file cannot import src/lib/tokens.ts,
+     so these two literals are the only hardcoded colours in the build:
+     #050505 is --color-void and #b4924c is --color-seal. The stroke is 1.25
+     rather than 1 because a true hairline disappears at 16px in a browser tab. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <rect width="24" height="24" fill="#050505"/>
+  <circle cx="12" cy="12" r="7.25" fill="none" stroke="#b4924c" stroke-width="1.25"/>
+  <path d="M1.5 12H22.5" stroke="#b4924c" stroke-width="1.25"/>
+</svg>

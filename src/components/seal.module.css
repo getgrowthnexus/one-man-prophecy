@@ -1,0 +1,40 @@
+.seal {
+  position: relative;
+  z-index: var(--z-movement);
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: clamp(2.5rem, 6vh, 4rem) var(--pad);
+}
+
+.line {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-bone-dim);
+  text-align: center;
+}
+
+/* Trimmed to allow for the real spaces either side of the dot. */
+.dot {
+  padding: 0 0.4em;
+  color: var(--color-ash);
+}
+
+@media (max-width: 34rem) {
+  .line {
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+
+  .dot {
+    padding: 0 0.15em;
+  }
+}

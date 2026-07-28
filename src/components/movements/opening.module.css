@@ -1,0 +1,132 @@
+.opening {
+  position: relative;
+  z-index: var(--z-movement);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+  padding: var(--pad) var(--pad) calc(var(--pad) * 0.75);
+}
+
+.index {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-bone-dim);
+  animation: dawn var(--duration-slow) var(--ease-enter) 420ms both;
+}
+
+.numeral {
+  color: var(--color-seal);
+}
+
+.dash {
+  color: var(--color-ash);
+}
+
+/* --- the wordmark --------------------------------------------------------- */
+
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  margin: 0;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  color: var(--color-bone);
+  line-height: 0.82;
+}
+
+.one,
+.two {
+  display: block;
+  /* Neither line may ever break. The stepped silhouette is the whole image. */
+  white-space: nowrap;
+  animation: emerge var(--duration-slow) var(--ease-enter) both;
+}
+
+/*
+ * Sized in vw rather than off --text-display-xl directly. The token's 3.5rem
+ * floor is taller than 15vw below about 380px, which pushed PROPHECY wider than
+ * a 320px screen — the one thing an edge-to-edge wordmark must never do. The
+ * rem ceilings still honour the token's cap: 15rem for line one, and 1.24x that
+ * for line two.
+ */
+.one {
+  font-size: min(13.4vw, 15rem);
+  letter-spacing: -0.035em;
+  font-variation-settings: 'opsz' 144, 'wght' 450, 'WONK' 0;
+}
+
+/* PROPHECY is set larger so it nearly touches both margins. */
+.two {
+  font-size: min(16.5vw, 18.6rem);
+  letter-spacing: -0.048em;
+  /* The one word on the site that takes WONK, exactly as §5.2 allows. */
+  font-variation-settings: 'opsz' 144, 'wght' 450, 'WONK' 1;
+  animation-delay: 140ms;
+}
+
+/* --- the terms row -------------------------------------------------------- */
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  animation: dawn var(--duration-slow) var(--ease-enter) 560ms both;
+}
+
+.terms {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-bone-dim);
+}
+
+/* Padding is trimmed to allow for the real spaces either side of the dot. */
+.dot {
+  padding: 0 0.4em;
+  color: var(--color-ash);
+}
+
+/* --- the scroll cue ------------------------------------------------------- */
+
+.cue {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  height: calc(var(--pad) * 0.75);
+  width: 1px;
+  align-items: flex-start;
+  translate: -50% 0;
+}
+
+.cueLine {
+  display: block;
+  width: 1px;
+  height: 100%;
+  background-color: var(--color-ash);
+  transform-origin: top center;
+  animation: breathe 3600ms var(--ease-reverse) infinite;
+}
+
+@media (max-width: 34rem) {
+  .terms {
+    /* Three terms, one line, 320px. The dots do the compressing. */
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+
+  .dot {
+    padding: 0 0.15em;
+  }
+}

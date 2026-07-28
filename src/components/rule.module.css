@@ -1,0 +1,16 @@
+.rule {
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background-color: var(--color-rule);
+}
+
+.bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+/* On bone, the rule has to come down not up. */
+.inverted {
+  background-color: var(--color-bone-dim);
+}

@@ -1,0 +1,65 @@
+.page {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: var(--pad);
+  text-align: center;
+}
+
+.code {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--color-bone-dim);
+}
+
+.line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-display-m);
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+  font-variation-settings: 'opsz' 48, 'wght' 420, 'WONK' 0;
+  color: var(--color-bone);
+  text-wrap: balance;
+}
+
+.back {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: 0.14em;
+  color: var(--color-bone-dim);
+  transition: color var(--duration-base) var(--ease-reverse);
+}
+
+.underline {
+  position: absolute;
+  left: 0.25rem;
+  right: 0.25rem;
+  bottom: 0.55rem;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 400ms var(--ease-reverse);
+}
+
+.back:hover,
+.back:focus-visible {
+  color: var(--color-light);
+}
+
+.back:hover .underline,
+.back:focus-visible .underline {
+  transform: scaleX(1);
+}

@@ -1,0 +1,386 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   TOKENS
+
+   Mirrored in src/lib/tokens.ts. Nothing else in the codebase declares a
+   colour, a type size, or an easing curve.
+
+   The `*: initial` lines wipe Tailwind's defaults. This is deliberate and it is
+   load-bearing: after them there is no `rounded-lg`, no `shadow-md`, no
+   `text-4xl`, and no `bg-slate-700` in the language. The brief's zero-radius
+   and zero-shadow rules stop being a discipline anyone has to remember and
+   become a build error.
+--------------------------------------------------------------------------- */
+
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --font-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --blur-*: initial;
+
+  /* Void, bone, light, seal */
+  --color-void: #050505;
+  --color-void-2: #0d0d0c;
+  --color-bone: #e8e4dc;
+  --color-bone-dim: #a5a09a;
+  --color-ash: #6a6660;
+  --color-rule: #23221f;
+  --color-light: #ffffff;
+  --color-seal: #b4924c;
+
+  /* Fluid scale */
+  --text-display-xl: clamp(3.5rem, 15vw, 15rem);
+  --text-display-xl--line-height: 0.82;
+  --text-display-xl--letter-spacing: -0.035em;
+
+  --text-display-l: clamp(2.25rem, 6vw, 5.5rem);
+  --text-display-l--line-height: 1.08;
+  --text-display-l--letter-spacing: -0.02em;
+
+  --text-display-m: clamp(1.75rem, 3.5vw, 3rem);
+  --text-display-m--line-height: 1.16;
+  --text-display-m--letter-spacing: -0.012em;
+
+  --text-body-l: clamp(1.125rem, 1.5vw, 1.375rem);
+  --text-body-l--line-height: 1.6;
+
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.7;
+
+  --text-meta: 0.75rem;
+  --text-meta--line-height: 1.4;
+  --text-meta--letter-spacing: 0.14em;
+
+  /* Motion — slow, weighted, few */
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-reverse: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-base: 600ms;
+  --duration-slow: 1400ms;
+
+  /* Measure */
+  --measure-body: 58ch;
+  --measure-thesis: 20ch;
+}
+
+@theme inline {
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+}
+
+/* ---------------------------------------------------------------------------
+   BASE
+--------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: dark;
+
+  /* The one number that tunes the grain. See .grain below. */
+  --grain-opacity: 0.055;
+
+  /* Page gutter. 1rem at 320px so the wordmark still fits edge to edge. */
+  --pad: clamp(1rem, 5vw, 5rem);
+
+  /*
+   * Paint order, declared once so it can be reasoned about:
+   *   0  bloom          the single off-frame light
+   *   1  movements      everything on the void ground
+   *   2  vignette       darkens the edges of 0 and 1
+   *   3  the light block  V — THE DISCIPLINE, which sits ABOVE the vignette
+   *                       so the inversion is not dirtied at its corners
+   *   4  grain          over everything, including the light block
+   */
+  --z-bloom: 0;
+  --z-movement: 1;
+  --z-vignette: 2;
+  --z-invert: 3;
+  --z-grain: 4;
+}
+
+html {
+  background-color: var(--color-void);
+  /* The ground extends past the document on overscroll. */
+  overscroll-behavior-y: none;
+}
+
+body {
+  position: relative;
+  min-height: 100svh;
+  background-color: var(--color-void);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.7;
+  /* Light type on a dark ground optically thins. 450 is the floor here. */
+  font-weight: 450;
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  /*
+   * Deliberately NOT `-webkit-font-smoothing: antialiased`. On a dark ground it
+   * makes bone type thinner and greyer, which is the opposite of what this page
+   * needs. Leave the platform default.
+   */
+}
+
+::selection {
+  background-color: var(--color-seal);
+  color: var(--color-void);
+}
+
+/* Never removed. 2px seal at 3px offset, everywhere, forever. */
+:focus-visible {
+  outline: 2px solid var(--color-seal);
+  outline-offset: 3px;
+}
+
+:where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------------------------
+   TEXTURE — grain, vignette, bloom
+
+   Depth comes from these three plus hairlines. Zero box-shadow, zero radius,
+   zero gradients beyond the vignette and the single bloom.
+--------------------------------------------------------------------------- */
+
+/*
+ * Grain. A static feTurbulence tile, ~330 bytes as a data URI, fixed to the
+ * viewport and never animated.
+ *
+ * Note on blend mode: the brief specifies `mix-blend-mode: overlay` at 3-4%.
+ * Overlay against a backdrop this dark is mathematically inert — with a
+ * backdrop luminance of 0.02, overlay caps the result at 2 x 0.02 x source,
+ * so at 3.5% opacity the grain moves the ground by under 0.2% and you see
+ * nothing at all. Normal blend at a low opacity is what actually produces
+ * visible film grain on void. Flip `mix-blend-mode` back to overlay if you
+ * want to see the difference for yourself.
+ */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  background-repeat: repeat;
+}
+
+/* One fixed radial. If you can see where it starts, it is too strong. */
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-vignette);
+  pointer-events: none;
+  background: radial-gradient(
+    118% 88% at 50% 40%,
+    transparent 42%,
+    rgb(0 0 0 / 0.42) 78%,
+    rgb(0 0 0 / 0.62) 100%
+  );
+}
+
+/*
+ * The bloom. ONE per page, not one per section — it lives here, at the top of
+ * the document, so a second one cannot be added by accident. A single light
+ * source just off the top of the frame, washing down over the wordmark.
+ */
+/*
+ * The clipping frame for the bloom. `overflow: clip` and not `hidden` — hidden
+ * would make this a scroll container, and a scroll container here is the kind
+ * of thing that quietly changes which element a `view()` timeline resolves
+ * against. One viewport tall is enough: the gradient reaches full transparency
+ * well above 100svh at every aspect ratio, so nothing visible is cut.
+ */
+.bloomFrame {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: var(--z-bloom);
+  height: 100svh;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.bloom {
+  position: absolute;
+  top: -46vmax;
+  left: 50%;
+  width: 150vmax;
+  height: 110vmax;
+  translate: -50% 0;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side at 50% 50%,
+    rgb(255 255 255 / 0.062),
+    rgb(255 255 255 / 0.028) 42%,
+    rgb(255 255 255 / 0.008) 66%,
+    transparent 78%
+  );
+  /*
+   * Dawn. The light rises behind the wordmark as the page loads. `translate`
+   * handles the centring and `transform` handles the motion, so the two never
+   * fight over the same property.
+   */
+  animation: bloom-rise var(--duration-slow) var(--ease-enter) both;
+}
+
+/*
+ * `position: relative` with no z-index, deliberately — an auto z-index does not
+ * open a stacking context, so a movement inside <main> can still raise itself
+ * above the fixed vignette. Setting z-index here would trap them all below it
+ * and V — THE DISCIPLINE could never be clean.
+ */
+.above {
+  position: relative;
+}
+
+/* ---------------------------------------------------------------------------
+   MOTION — the one keyframe set
+
+   transform and opacity only. Nothing animates filter, width, top, or
+   background. Nothing bounces, springs, or pops.
+--------------------------------------------------------------------------- */
+
+@keyframes dawn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes resolve {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.32em, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes bloom-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 7vh, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/*
+ * The wordmark resolving out of the ground. It starts at 0.06 rather than 0 for
+ * two reasons: bone at 6% over void renders as almost exactly --color-void-2,
+ * which is the "letters resolve from void-2" the brief asks for; and Chrome
+ * refuses to count a fully transparent element as an LCP candidate, so starting
+ * at zero would push LCP out to the end of the animation.
+ */
+@keyframes emerge {
+  from {
+    opacity: 0.06;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The scroll cue. A hairline that grows and recedes, and never bounces. */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scaleY(0.15);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* II — THE CLAIM. Light, not colour: white type dimmed and then raised. */
+@keyframes illuminate {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* IV — THE RECORD. The row's copy lifting the specified 12px into place. */
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* IV — THE RECORD. The hairline that draws itself, left to right. */
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   REDUCED MOTION
+
+   Implemented in the first commit, not retrofitted. Entrances resolve
+   instantly; scroll-linked reveals are detached from their timeline so they
+   settle on their final state. The page is complete and readable with motion
+   off — nothing here is only legible because it moved.
+--------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    animation-timeline: auto !important;
+    animation-fill-mode: forwards !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   SKIP LINK
+--------------------------------------------------------------------------- */
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-void-2);
+  color: var(--color-bone);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+}

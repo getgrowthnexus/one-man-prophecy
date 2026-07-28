@@ -1,0 +1,99 @@
+.claim {
+  position: relative;
+  z-index: var(--z-movement);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+  padding: var(--pad);
+
+  /*
+   * The section publishes its own view progress under a name. Every word below
+   * animates against THIS, not against its own box.
+   */
+  view-timeline: --claim block;
+}
+
+.head {
+  align-self: start;
+}
+
+.line {
+  align-self: center;
+  justify-self: center;
+  max-width: var(--measure-thesis);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-display-l);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 120, 'wght' 400, 'WONK' 0;
+  text-wrap: balance;
+}
+
+/*
+ * Lit is the resting state. The dimming only exists where there is a timeline
+ * to drive it back up again — otherwise the sentence simply reads, in full
+ * light, which is exactly where reduced motion lands it too.
+ */
+.word {
+  color: var(--color-light);
+  opacity: 1;
+}
+
+@supports (animation-timeline: view()) {
+  .word {
+    animation: illuminate linear both;
+    animation-timeline: --claim;
+  }
+
+  /*
+   * Each word takes an 8% window, offset 2.2% from the one before it. The last
+   * window closes at cover 50.2% — the moment a full-viewport section is
+   * exactly fully in view — so the sentence completes precisely as it settles,
+   * and holds there. The offsets are what make it read word by word rather than
+   * line by line: the beam crosses the block on a diagonal.
+   */
+  .word:nth-child(1) {
+    animation-range: cover 18% cover 26%;
+  }
+  .word:nth-child(2) {
+    animation-range: cover 20.2% cover 28.2%;
+  }
+  .word:nth-child(3) {
+    animation-range: cover 22.4% cover 30.4%;
+  }
+  .word:nth-child(4) {
+    animation-range: cover 24.6% cover 32.6%;
+  }
+  .word:nth-child(5) {
+    animation-range: cover 26.8% cover 34.8%;
+  }
+  .word:nth-child(6) {
+    animation-range: cover 29% cover 37%;
+  }
+  .word:nth-child(7) {
+    animation-range: cover 31.2% cover 39.2%;
+  }
+  .word:nth-child(8) {
+    animation-range: cover 33.4% cover 41.4%;
+  }
+  .word:nth-child(9) {
+    animation-range: cover 35.6% cover 43.6%;
+  }
+  .word:nth-child(10) {
+    animation-range: cover 37.8% cover 45.8%;
+  }
+  .word:nth-child(11) {
+    animation-range: cover 40% cover 48%;
+  }
+  .word:nth-child(12) {
+    animation-range: cover 42.2% cover 50.2%;
+  }
+}
+
+@media (max-width: 34rem) {
+  .line {
+    /* 20ch of display-l is too wide to centre comfortably on a phone. */
+    max-width: 15ch;
+  }
+}

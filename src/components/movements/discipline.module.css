@@ -1,0 +1,81 @@
+/*
+ * Above the vignette, below the grain. This is the only element on the site
+ * that sits at --z-invert, and the reason is the single line below it: a fixed
+ * radial darkening the viewport edges would put grey thumbprints in the corners
+ * of a bone-coloured block.
+ */
+.discipline {
+  position: relative;
+  z-index: var(--z-invert);
+  background-color: var(--color-bone);
+  color: var(--color-void);
+  padding: clamp(5rem, 14vh, 10rem) var(--pad);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 8vh, 5rem);
+}
+
+.laws {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.law {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1.5rem, 3.5vh, 2.5rem) 0;
+  border-top: 1px solid var(--color-bone-dim);
+}
+
+.law:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.law:last-child {
+  padding-bottom: 0;
+}
+
+.numeral {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--color-void);
+  /*
+   * Holds I through V on one left edge. A fixed width, not a min-width: `III.`
+   * is four glyphs plus four helpings of 0.14em tracking, which overran the old
+   * 3.5ch floor and pushed its law out of line with the other four.
+   */
+  flex: none;
+  width: 5.5ch;
+}
+
+.text {
+  font-family: var(--font-display);
+  font-size: var(--text-display-m);
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+  /*
+   * Slightly heavier than the same size on void. Dark type on a light ground
+   * optically thickens where light type on a dark ground thins, so this is the
+   * correction running the other way.
+   */
+  font-variation-settings: 'opsz' 48, 'wght' 380, 'WONK' 0;
+  color: var(--color-void);
+  text-wrap: balance;
+}
+
+@media (max-width: 34rem) {
+  .law {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}

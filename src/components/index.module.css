@@ -1,0 +1,33 @@
+.index {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-bone-dim);
+}
+
+.numeral {
+  color: var(--color-seal);
+}
+
+.dash {
+  color: var(--color-ash);
+}
+
+/*
+ * On the bone ground, void for the index and ash for the dash. ash on bone is
+ * 4.49:1 — a hair under AA at this size — so it carries the em dash and nothing
+ * that has to be read.
+ */
+.inverted {
+  color: var(--color-void);
+}
+
+.inverted .numeral {
+  color: var(--color-void);
+}
