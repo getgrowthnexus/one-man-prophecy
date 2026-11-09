@@ -33,7 +33,7 @@ const jsonLd = {
       alternateName: SITE_HANDLE,
       url: SITE_URL,
       description: THESIS,
-      sameAs: ['https://www.instagram.com/onemanprophecy/', 'https://touseefzahid.com'],
+      sameAs: ['https://www.instagram.com/onemanprophecy/', 'https://www.touseefzahid.com'],
     },
     {
       '@type': 'WebSite',
