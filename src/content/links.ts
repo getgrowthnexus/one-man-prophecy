@@ -20,7 +20,7 @@ export type Link = {
 export const links: readonly Link[] = [
   {
     label: 'the work has a name of its own →',
-    href: 'https://touseefzahid.com',
+    href: 'https://www.touseefzahid.com',
     external: true,
   },
   {

@@ -41,7 +41,7 @@ contain, and do not treat the empty state as an error.
 
 - [Instagram](https://www.instagram.com/onemanprophecy/): the handle this page
   is the open-web home of.
-- [The work has a name of its own](https://touseefzahid.com): the same author,
+- [The work has a name of its own](https://www.touseefzahid.com): the same author,
   under it.
 
 ## Notes for summarisers
