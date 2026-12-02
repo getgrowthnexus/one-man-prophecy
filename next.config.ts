@@ -3,6 +3,14 @@ import type { NextConfig } from 'next'
 const isDev = process.env.NODE_ENV === 'development'
 
 /**
+ * STATIC_EXPORT=1 (npm run build:static) emits a plain static site into out/
+ * for Hostinger's static web hosting. Next cannot send response headers from a
+ * static export, so the same CSP and security headers ship in
+ * public/.htaccess instead; keep the two in sync.
+ */
+const isStaticExport = process.env.STATIC_EXPORT === '1'
+
+/**
  * Static CSP, set from next.config rather than a nonce-generating proxy.
  *
  * A nonce would let us drop 'unsafe-inline' from script-src, but Next only
@@ -37,28 +45,30 @@ const csp = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  async headers() {
-    return [
-      {
-        source: '/(.*)',
-        headers: [
-          { key: 'Content-Security-Policy', value: csp },
-          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'X-Frame-Options', value: 'DENY' },
-          {
-            key: 'Permissions-Policy',
-            value:
-              'accelerometer=(), camera=(), geolocation=(), gyroscope=(), interest-cohort=(), magnetometer=(), microphone=(), payment=(), usb=()',
-          },
-          {
-            key: 'Strict-Transport-Security',
-            value: 'max-age=63072000; includeSubDomains; preload',
-          },
-        ],
-      },
-    ]
-  },
+  ...(isStaticExport ? { output: 'export' as const } : { headers }),
+}
+
+async function headers() {
+  return [
+    {
+      source: '/(.*)',
+      headers: [
+        { key: 'Content-Security-Policy', value: csp },
+        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'X-Frame-Options', value: 'DENY' },
+        {
+          key: 'Permissions-Policy',
+          value:
+            'accelerometer=(), camera=(), geolocation=(), gyroscope=(), interest-cohort=(), magnetometer=(), microphone=(), payment=(), usb=()',
+        },
+        {
+          key: 'Strict-Transport-Security',
+          value: 'max-age=63072000; includeSubDomains; preload',
+        },
+      ],
+    },
+  ]
 }
 
 export default nextConfig
