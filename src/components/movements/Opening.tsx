@@ -1,56 +1,51 @@
-import { Rule } from '@/components/Rule'
+import { contents } from '@/content/contents'
 import styles from './opening.module.css'
 
 /**
  * I — THE OPENING
- * Mechanic: dawn. Full viewport, void, the wordmark edge to edge on two lines.
- * The bloom rises from the layout behind it while the letters resolve out of
- * the ground by opacity alone, staggered by 140ms. Zero JS.
+ * The wordmark at full size — "One Man" in stone, "Prophecy" in ember italic —
+ * resolving out of the ground by opacity alone, the two lines staggered by
+ * 140ms. Under a hairline: the three standing terms on one side and the page's
+ * contents on the other, so the whole page is laid out before you scroll.
  */
 export function Opening() {
   return (
-    <section className={styles.opening} aria-labelledby="opening-title">
+    <section className={`page ${styles.opening}`} aria-labelledby="opening-title">
       <p className={styles.index}>
-        <span className={styles.numeral}>{'I '}</span>
-        <span className={styles.dash} aria-hidden="true">
-          —
+        {'I '}
+        <span className={styles.dot} aria-hidden="true">
+          ·
         </span>
-        <span>The Opening</span>
+        {' The Opening'}
       </p>
 
       {/*
         The trailing space in "One Man " is deliberate. Without it the accessible
         name of the heading is "One ManProphecy" in engines that do not insert a
-        separator between blockified children. A trailing space at the end of a
-        line hangs and is not measured, so it costs nothing visually.
+        separator between blockified children.
       */}
       <h1 id="opening-title" className={styles.wordmark}>
         <span className={styles.one}>{'One Man '}</span>
         <span className={styles.two}>Prophecy</span>
       </h1>
 
-      <div className={styles.foot}>
-        <Rule bleed />
-        {/*
-          The separators are decoration and are hidden, so the spaces around them
-          have to be real text or the row is announced as one run-on word.
-        */}
+      <div className={`grid ${styles.foot}`}>
         <p className={styles.terms}>
-          {'Sole witness '}
-          <span className={styles.dot} aria-hidden="true">
-            ·
-          </span>
-          {' No committee '}
-          <span className={styles.dot} aria-hidden="true">
-            ·
-          </span>
-          {' Ongoing'}
+          <span>Sole witness</span> <span>No committee</span> <span>Ongoing</span>
         </p>
-      </div>
 
-      {/* The scroll cue. A hairline that grows and recedes, slowly. */}
-      <div className={styles.cue} aria-hidden="true">
-        <span className={styles.cueLine} />
+        <nav className={styles.contents} aria-label="Contents">
+          <ol className={styles.list}>
+            {contents.map((entry) => (
+              <li key={entry.href}>
+                <a className={styles.link} href={entry.href}>
+                  <span className={styles.num}>{`${entry.numeral} `}</span>
+                  <span>{entry.label}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
       </div>
     </section>
   )

@@ -1,35 +1,55 @@
 .record {
   position: relative;
   z-index: var(--z-movement);
-  padding: clamp(6rem, 16vh, 12rem) 0;
 }
 
-.head {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  padding: 0 var(--pad) clamp(2.5rem, 6vw, 4.5rem);
+.inner {
+  padding: clamp(5rem, 14vh, 7.5rem) 0;
+  border-top: 1px solid var(--color-rule);
 }
 
-/*
- * The open ledger — what the section is before the first claim resolves. It
- * sits under the same full-bleed hairline the rows use and inherits the same
- * draw-and-lift mechanic, so movement IV reads as a ledger with nothing in it
- * rather than as a section that failed to load.
- */
+.panel {
+  border: 1px solid var(--color-rule);
+  background-color: var(--color-night-2);
+}
+
+/* Date / claim / outcome — the same three tracks the rows use. */
+.columns,
+.row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 5.5rem;
+  gap: 1.5rem;
+  padding-inline: clamp(1.25rem, 3vw, 2rem);
+}
+
+.columns {
+  padding-block: 1.1rem;
+  font-size: var(--text-meta);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-mist);
+}
+
+.right {
+  text-align: right;
+}
+
+/* --- the open ledger ------------------------------------------------------- */
+
 .open {
   position: relative;
-  padding: clamp(1.5rem, 3vw, 2.25rem) var(--pad);
+  padding: clamp(1.75rem, 4vw, 2.5rem) clamp(1.25rem, 3vw, 2rem);
 }
 
 .openLine {
-  max-width: var(--measure-body);
+  max-width: 40ch;
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-meta);
-  line-height: 1.9;
-  letter-spacing: 0.06em;
-  color: var(--color-bone-dim);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.45;
+  color: var(--color-stone);
 }
 
 /* --- the rows ------------------------------------------------------------- */
@@ -42,15 +62,12 @@
 
 .row {
   position: relative;
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) max-content;
   align-items: baseline;
-  gap: clamp(1.25rem, 4vw, 3.5rem);
-  padding: clamp(1.5rem, 3vw, 2.25rem) var(--pad);
+  padding-block: 1.5rem;
 }
 
 /*
- * The hairline that draws itself. It belongs to the row rather than to a
+ * The hairline that draws itself. It belongs to the entry rather than to a
  * border, because a border cannot be scaled from one end to the other.
  */
 .line {
@@ -65,45 +82,38 @@
 }
 
 .date {
-  font-family: var(--font-mono);
   font-size: var(--text-meta);
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  color: var(--color-bone-dim);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--color-mist);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .claim {
   margin: 0;
-  max-width: var(--measure-body);
-  font-size: var(--text-body);
-  line-height: 1.6;
-  color: var(--color-bone);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.4;
+  color: var(--color-stone);
 }
 
 .outcome {
   justify-self: end;
-  font-family: var(--font-mono);
   font-size: var(--text-meta);
   font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--color-bone-dim);
+  letter-spacing: 0.18em;
+  color: var(--color-mist);
   transition: color var(--duration-base) var(--ease-reverse);
 }
 
-/*
- * The row lifts on hover with no ramp on the ground — an instant flip, the same
- * abruptness the light block uses. Only the outcome eases, because that is the
- * word you came to read.
- */
 @media (hover: hover) {
   .row:hover {
-    background-color: var(--color-void-2);
+    background-color: var(--color-night);
   }
 
   .row:hover .outcome {
-    color: var(--color-light);
+    color: var(--color-ember);
   }
 }
 
@@ -127,6 +137,10 @@
 }
 
 @media (max-width: 40rem) {
+  .columns {
+    display: none;
+  }
+
   .row {
     grid-template-columns: minmax(0, 1fr) max-content;
     grid-template-areas:

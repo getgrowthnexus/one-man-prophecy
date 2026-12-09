@@ -311,17 +311,6 @@ body {
   }
 }
 
-/* The scroll cue. A hairline that grows and recedes, and never bounces. */
-@keyframes breathe {
-  0%,
-  100% {
-    transform: scaleY(0.15);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
-
 /* II — THE CLAIM. Light, not colour: stone type dimmed and then raised. */
 @keyframes illuminate {
   from {

@@ -10,18 +10,23 @@ import styles from './masthead.module.css'
 export function Masthead() {
   return (
     <header className={styles.masthead}>
-      <div className={`page ${styles.bar}`}>
-        <p className={styles.sign}>
-          <Mark size={22} />
-          <span className={styles.handle}>{SITE_HANDLE}</span>
-        </p>
-        <p className={styles.meta}>
-          {'Ongoing '}
-          <span className={styles.dot} aria-hidden="true">
-            ·
-          </span>
-          {' MMXXVI'}
-        </p>
+      <div className="page">
+        <div className={styles.bar}>
+          <p className={styles.sign}>
+            <Mark size={22} />
+            <span className={styles.handle}>{SITE_HANDLE}</span>
+          </p>
+          <p className={styles.meta}>
+            {/* On the narrowest phones only the year stays, as in the phone mockup. */}
+            <span className={styles.long}>
+              {'Ongoing '}
+              <span className={styles.dot} aria-hidden="true">
+                ·
+              </span>{' '}
+            </span>
+            MMXXVI
+          </p>
+        </div>
       </div>
     </header>
   )

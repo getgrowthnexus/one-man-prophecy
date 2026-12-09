@@ -1,101 +1,83 @@
 .witness {
   position: relative;
   z-index: var(--z-movement);
-  display: grid;
-  justify-items: center;
-  padding: clamp(6rem, 18vh, 13rem) var(--pad) clamp(4rem, 10vh, 7rem);
 }
 
-.head {
-  justify-self: start;
-  width: 100%;
-}
-
-.body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(3rem, 8vh, 5rem);
-  padding-top: clamp(4rem, 12vh, 8rem);
-  text-align: center;
+.inner {
+  row-gap: 2.5rem;
+  padding: clamp(5rem, 14vh, 7.5rem) 0 clamp(4rem, 10vh, 6rem);
 }
 
 .prose {
-  max-width: 42ch;
-  display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
+  grid-column: 4 / span 6;
 }
 
 .paragraph {
   margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
   font-size: var(--text-body-l);
-  line-height: 1.6;
-  color: var(--color-bone);
+  line-height: 1.45;
+  color: var(--color-stone);
   text-wrap: pretty;
 }
 
 /* --- the link set --------------------------------------------------------- */
 
 .links {
+  grid-column: 10 / span 3;
+  align-self: end;
   margin: 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 }
 
 .link {
-  position: relative;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   /* Touch target floor. */
   min-height: 44px;
-  padding: 0 0.25rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-meta);
-  font-weight: 400;
-  letter-spacing: 0.14em;
-  color: var(--color-bone-dim);
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--color-rule);
+  color: var(--color-stone);
   transition: color var(--duration-base) var(--ease-reverse);
 }
 
-.label {
-  /* The one place lowercase mono is allowed — these read as marginalia. */
-  text-transform: none;
+.links li:last-child .link {
+  border-bottom: 1px solid var(--color-rule);
 }
 
-/*
- * The underline draws from the left over 400ms. A transform, not a width — the
- * brief bans animating width and it is right to: scaling a pseudo-element runs
- * on the compositor and reflowing one does not.
- */
-.underline {
-  position: absolute;
-  left: 0.25rem;
-  right: 0.25rem;
-  bottom: 0.55rem;
-  height: 1px;
-  background-color: currentColor;
-  transform: scaleX(0);
-  transform-origin: left center;
+.arrow {
+  flex: none;
+  color: var(--color-ember);
   transition: transform 400ms var(--ease-reverse);
 }
 
 .link:hover,
 .link:focus-visible {
-  color: var(--color-light);
+  color: var(--color-ember);
 }
 
-.link:hover .underline,
-.link:focus-visible .underline {
-  transform: scaleX(1);
+.link:hover .arrow,
+.link:focus-visible .arrow {
+  transform: translateX(4px);
 }
 
-@media (max-width: 34rem) {
-  .link {
-    letter-spacing: 0.1em;
-    text-align: center;
+@media (max-width: 64rem) {
+  .prose {
+    grid-column: 4 / -1;
+  }
+
+  .links {
+    grid-column: 4 / span 6;
+  }
+}
+
+@media (max-width: 56rem) {
+  .prose,
+  .links {
+    grid-column: 1 / -1;
   }
 }
