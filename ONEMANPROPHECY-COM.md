@@ -206,7 +206,7 @@ Full viewport, nothing else on screen. The thesis line, display-l, centred, max 
 
 > **A prophecy with an audience of one still has to come true.**
 
-**Mechanic — illumination.** The sentence is set word by word in `--color-ash` and each word lifts to `--color-light` as it crosses the viewport centre, scroll-linked. When the section is fully in view the whole line is lit. Scrolling back dims it again. This is the single most memorable moment on the page — build it first after the scaffold, and if it isn't beautiful, keep working on it.
+**Mechanic — illumination.** The sentence is set word by word, dimmed, and each word lifts to full stone (ember for "come true.") as it crosses the viewport centre, scroll-linked. When the section is fully in view the whole line is lit. Scrolling back dims it again. This is the single most memorable moment on the page — build it first after the scaffold, and if it isn't beautiful, keep working on it.
 
 ### `III — THE TERMS`
 The dictionary/colophon movement. Asymmetric two-column: the term sits **sticky** on the left while its three readings scroll past on the right.
