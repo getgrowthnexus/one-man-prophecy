@@ -10,7 +10,7 @@
   margin-left: calc(50% - 50vw);
 }
 
-/* On bone, the rule has to come down not up. */
+/* On stone, the rule darkens instead of lightening. */
 .inverted {
-  background-color: var(--color-bone-dim);
+  background-color: var(--color-rule-light);
 }

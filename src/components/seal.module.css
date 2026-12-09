@@ -7,31 +7,29 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
-  padding: clamp(2.5rem, 6vh, 4rem) var(--pad);
+  gap: 1rem;
+  padding: 2.25rem 0 3.5rem;
+  border-top: 1px solid var(--color-rule);
 }
 
 .line {
   margin: 0;
-  font-family: var(--font-mono);
   font-size: var(--text-meta);
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-bone-dim);
+  color: var(--color-mist);
   text-align: center;
 }
 
 /* Trimmed to allow for the real spaces either side of the dot. */
 .dot {
   padding: 0 0.4em;
-  color: var(--color-ash);
 }
 
 @media (max-width: 34rem) {
   .line {
-    font-size: 0.6875rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
   }
 
   .dot {
