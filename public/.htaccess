@@ -1,0 +1,54 @@
+# Hostinger (LiteSpeed/Apache) config for the static export (npm run build:static).
+# A static export cannot send headers from next.config.ts, so they live here.
+# Keep the CSP below in sync with the production CSP in next.config.ts.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS first, then one canonical host: www (matches SITE_URL).
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://www.onemanprophecy.com%{REQUEST_URI} [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^onemanprophecy\.com$ [NC]
+  RewriteRule ^ https://www.onemanprophecy.com%{REQUEST_URI} [R=301,L]
+
+  # Extensionless routes -> their exported .html file.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; manifest-src 'self'; upgrade-insecure-requests"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), interest-cohort=(), magnetometer=(), microphone=(), payment=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+  Header always unset X-Powered-By
+
+  # Hashed build assets never change; HTML must always revalidate.
+  <FilesMatch "\.(js|css|woff2|png|jpg|svg|ico|webp|avif)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|txt|xml)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType text/plain .txt
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# The Open Graph card is exported without an extension.
+<Files "opengraph-image">
+  ForceType image/png
+</Files>
