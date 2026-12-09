@@ -16,6 +16,8 @@ This document is the source of truth. Four rules override everything else:
 3. **This is a single page.** One route. One scroll. If you find yourself proposing a second page, you have misunderstood the brief — the whole point is that it is *one* of everything.
 4. **Restraint is the aesthetic.** The subject matter (prophecy, conviction, solitude) is one bad adjective away from embarrassing. Every abstract line must be paid for by a concrete one. Section 4 is not optional.
 
+> **Revision — Nocturne (9 December 2026).** The owner kept every word of the copy and replaced the look. The site is now **Nocturne**: midnight blue, warm stone type, one ember accent, Newsreader + Inter, and **one consistent grid** — every section has a margin column (large italic numeral + small label) and a content column. §2, §5.1–5.4, §5.6, §6 and §9 below are updated to match; where an older line here disagrees with them, the Nocturne sections win. Design record: `docs/superpowers/specs/2026-12-09-nocturne-redesign-design.md`. Do not "restore" the void/bone/brass look.
+
 ---
 
 ## 1. What this site is
@@ -47,18 +49,18 @@ The emotional register is **obligation, not mysticism.** Not "I foresee." — *"
 ## 2. Sibling, not twin — the relationship to touseefzahid.com
 
 touseefzahid.com is **daylight**: warm paper, near-black ink, brass, editorial, calm.
-onemanprophecy.com is **night**: void black, bone type, one emitted light, monolithic, still.
+onemanprophecy.com is **night**: midnight blue, stone type, one ember, set like a book, still.
 
 They are recognisably by the same hand — same typographic seriousness, same hairline rules, same mono metadata, same zero-radius rule, same slow motion — and are never mistaken for the same site.
 
 | Dimension | touseefzahid.com | onemanprophecy.com |
 |---|---|---|
-| Ground | Warm paper `#f7f5f0` | Void `#050505` |
-| Type | Instrument Serif + Inter Tight + JetBrains Mono | **Fraunces** + IBM Plex Sans + IBM Plex Mono |
-| Index marks | `01 —` `02 —` arabic | `I —` `II —` `III —` roman |
-| Accent | Brass on paper | White **as light** — plus the same brass, used only as a seal |
-| Texture | Paper grain | Grain + vignette + a single low bloom |
-| Structure | 4 pages, nav, footer | **1 page. No nav.** Footer is a seal, not a sitemap |
+| Ground | Warm paper `#f7f5f0` | Midnight `#0e1424` |
+| Type | Instrument Serif + Inter Tight + JetBrains Mono | **Newsreader** (roman + italic) + Inter |
+| Index marks | `01 —` `02 —` arabic | Large italic roman numerals `II` `III` in the margin |
+| Accent | Brass on paper | **Ember** `#f0a070`, the only colour that is not night or stone |
+| Texture | Paper grain | Faint grain + soft vignette + a single cool bloom |
+| Structure | 4 pages, nav, footer | **1 page.** A running-head masthead, a contents list in the opening (in-page anchors, not a nav), a seal for a footer |
 | Content | Work, career, contact | A claim, its terms, its record, its discipline |
 | Density | Quiet | **Emptier.** Whitespace here is darkness, and there is more of it |
 
@@ -105,47 +107,47 @@ Line length: most lines under 12 words. The page should be readable aloud withou
 
 ## 5. Design system
 
-### 5.1 Palette — void, bone, light, seal
+### 5.1 Palette — night, stone, mist, ember
 
-Declared **once** in `@theme` in `globals.css`, mirrored in `src/lib/tokens.ts` for TS-side use. Nothing else in the codebase declares a colour.
+Declared **once** in `@theme` in `globals.css`, mirrored in `src/lib/tokens.ts` for TS-side use. Nothing else in the codebase declares a colour. `npm run check` fails if the two drift.
 
 ```
---color-void:     #050505   /* the ground. Not #000 — pure black kills the grain */
---color-void-2:   #0d0d0c   /* raised blocks, the record rows */
---color-bone:     #e8e4dc   /* primary type */
---color-bone-dim: #a5a09a   /* secondary type, mono metadata */
---color-ash:      #6a6660   /* tertiary — indices, timestamps */
---color-rule:     #23221f   /* hairlines. 1px, and they must be visible but never loud */
---color-light:    #ffffff   /* LIGHT, not a colour. Used for the thesis line, the bloom, hover states */
---color-seal:     #b4924c   /* the same brass as touseefzahid.com. Focus rings, the mark, one rule. Nothing else */
+--color-night:      #0e1424   /* the ground. Midnight, not black */
+--color-night-2:    #131b30   /* raised panels — the record */
+--color-rule:       #26304a   /* hairlines on night. Visible, never loud */
+--color-stone:      #e6e1d3   /* primary type; also the ground of the one light block */
+--color-stone-dim:  #c9c5b8   /* secondary prose — the readings */
+--color-mist:       #9aa0b4   /* labels, metadata */
+--color-ember:      #f0a070   /* THE accent: numerals, "Prophecy", "come true.", the mark, arrows, focus */
+--color-ember-deep: #b5562a   /* ember on the stone block */
+--color-ink-dim:    #4a5270   /* labels on the stone block */
+--color-rule-light: #c4bfb1   /* hairlines on the stone block */
 ```
 
 Rules:
-- `--color-light` is used sparingly enough that it *reads* as illumination. If more than ~5% of the page is pure white, the effect is dead.
-- `--color-seal` never carries body copy (contrast). Focus rings, the eclipse mark, and at most one hairline.
+- Ember is the only colour that is not night or stone. Use it for marks and a few words, never for body copy blocks.
 - `color-scheme: dark`. There is no light mode. Do not build a theme toggle.
-- Contrast: bone on void is ~15:1. `--color-ash` is for large or bold-mono text only — verify every use passes AA at its rendered size.
+- Contrast: stone on night ~13:1, mist on night ~7:1, ember on night ~8:1, ember-deep on stone ~4.6:1, ink-dim on stone ~6.3:1. Verify any new pairing at its rendered size.
 
 ### 5.2 Type
 
 | Role | Face | Notes |
 |---|---|---|
-| Display | **Fraunces** (variable, `next/font/google`) | The voice of the page. Use the optical-size axis honestly: large sizes want low `opsz` softness. Consider a modest `WONK` for one word only — the wordmark — and nowhere else |
-| Text | **IBM Plex Sans** | Body, at weight **450–500**, not 400 |
-| Mono | **IBM Plex Mono** | Roman indices, timestamps, links, the seal. `uppercase`, `letter-spacing: 0.14em` |
+| Display | **Newsreader** (variable `opsz` + `wght`, roman and italic, `next/font/google`) | The voice of the page. Light (300) at display sizes. Italic carries "Prophecy", the thesis, every numeral |
+| Text + labels | **Inter** | Body at 400. Labels: 500, 12px, `uppercase`, `letter-spacing: 0.18em`, in mist |
 
 **Dark-ground typography — read this before setting anything:**
 
 - Light type on a dark ground optically *thins*. Body copy at 400 weight will look weak. Set body at 450–500, and **do not** use `-webkit-font-smoothing: antialiased` here — on dark backgrounds it makes text thinner and greyer. Leave the default, or test both and keep what holds up.
-- Avoid high-contrast didone hairlines at small sizes; they vanish on black. Fraunces is chosen partly because its thins survive.
+- Avoid high-contrast didone hairlines at small sizes; they vanish on a dark ground. Newsreader's optical sizes keep its thins sturdy at display sizes.
 - Fluid scale, `clamp()` throughout:
   ```
-  --text-display-xl: clamp(3.5rem, 15vw, 15rem)   /* the wordmark */
-  --text-display-l:  clamp(2.25rem, 6vw, 5.5rem)  /* the thesis line */
-  --text-display-m:  clamp(1.75rem, 3.5vw, 3rem)  /* section openers */
-  --text-body-l:     clamp(1.125rem, 1.5vw, 1.375rem)
-  --text-body:       1.0625rem   /* line-height 1.7 — more air than the daylight site */
-  --text-meta:       0.75rem     /* mono, 0.14em tracking, uppercase */
+  --text-display-xl: clamp(4.5rem, 12.5vw, 12.25rem)  /* the wordmark */
+  --text-display-l:  clamp(2.5rem, 5.2vw, 4.5rem)     /* the thesis line, max 17ch */
+  --text-display-m:  clamp(1.75rem, 3.4vw, 2.875rem)  /* the laws */
+  --text-body-l:     clamp(1.375rem, 2.3vw, 1.875rem) /* the witness paragraph */
+  --text-body:       1.0625rem   /* line-height 1.7 */
+  --text-meta:       0.75rem     /* Inter 500, 0.18em tracking, uppercase */
   ```
 - Measure: body copy caps at **58ch**. On this ground, long lines are punishing.
 
@@ -153,10 +155,10 @@ Rules:
 
 Depth comes from four things and nothing else:
 
-1. **Grain** — a fixed, full-viewport SVG `feTurbulence` overlay at ~3–4% opacity, `pointer-events: none`, `mix-blend-mode: overlay`. Static. Inline as a data URI or a tiny SVG file; it must not animate (that's a battery fire) and must not exceed ~1 KB.
+1. **Grain** — a fixed, full-viewport SVG `feTurbulence` overlay at ~4% opacity, `pointer-events: none`, normal blend (overlay is inert on a ground this dark). Static. Inline as a data URI or a tiny SVG file; it must not animate (that's a battery fire) and must not exceed ~1 KB.
 2. **Vignette** — one fixed radial gradient darkening the edges. Very subtle; if you can see where it starts, it's too strong.
 3. **One bloom** — a single large, very low-opacity radial gradient behind the wordmark, as if one light source is off-frame. **One per page.** Not per section.
-4. **Hairlines** — 1px `--color-rule` rules do all the structural work. Full-bleed rules separate sections.
+4. **Hairlines** — 1px `--color-rule` rules do all the structural work. Each section opens with a rule across the page column; the record is a 1px-framed panel.
 
 Zero `box-shadow`. Zero `border-radius` (the eclipse mark is the sole circle on the site, and it's an SVG). Zero gradients other than the vignette and the bloom.
 
@@ -164,7 +166,7 @@ Zero `box-shadow`. Zero `border-radius` (the eclipse mark is the sole circle on 
 
 One glyph, drawn as inline SVG, reused as favicon, OG mark, and the footer seal:
 
-> A perfect circle, 1px stroke in `--color-seal`, with a single horizontal hairline crossing it edge to edge and extending slightly past it on both sides.
+> A perfect circle, 1px stroke in `--color-ember`, with a single horizontal hairline crossing it edge to edge and extending slightly past it on both sides.
 
 A sun crossed out; a horizon through a disc; a sealed circle. It reads as all three. 24×24 base, scales cleanly. It is the only decorative element permitted on the site.
 
@@ -180,20 +182,20 @@ A sun crossed out; a horizon through a disc; a sealed circle. It reads as all th
 
 ### 5.6 Interaction
 
-Almost nothing is interactive — that's deliberate. The interactive set is: three links, one email, and the scroll cue.
+Almost nothing is interactive — that's deliberate. The interactive set is: the five contents anchors in the opening and the two outbound links in the witness. (The email link was removed by the owner; the scroll cue was dropped in Nocturne.)
 
-Links: bone → `--color-light` on hover, with a 1px underline that **draws from the left over 400ms**. Focus-visible is a 2px `--color-seal` outline at 3px offset, never removed. Touch targets ≥ 44px.
+Links are ruled rows: stone → ember on hover; an outbound link's ember arrow nudges 4px right (transform only). Focus-visible is a 2px ember outline at 3px offset (ember-deep on the stone block), never removed. Touch targets ≥ 44px.
 
 ---
 
 ## 6. The page — six movements
 
-One route, one scroll. Every movement has its own layout mechanic; **no two may share one.** Roman index + label in mono at the top-left of each, in `--color-ash`.
+One route, one scroll. **Nocturne:** every movement sits on the same 12-column grid — the margin (cols 1–3) holds a large italic ember numeral over a small uppercase label (the section's `<h2>`); the content sits in cols 4–12; a hairline opens each section. Below 56rem the margin folds into one row above the content. Above the opening: a masthead (eclipse + italic *onemanprophecy* · "Ongoing · MMXXVI"). The per-movement notes below describe the original build; where they mention a layout, colour or type, §5 and this paragraph win. What still holds: the opening's dawn fade, the claim's word-by-word illumination (now ending in ember on "come true."), the record's self-drawing rule, the abrupt flip to the light block for the discipline. The terms are no longer sticky — the three readings sit side by side. The opening adds a contents list (II–VI) beside the three standing terms.
 
 ### `I — THE OPENING`
 Full viewport, void. The wordmark set edge to edge on two lines: **ONE MAN** / **PROPHECY**, display-xl, uppercase, tight tracking, `PROPHECY` deliberately larger so it nearly touches both margins.
 
-**Mechanic — dawn.** The page loads black. Over ~1.4s the single off-frame bloom rises behind the wordmark and the letters resolve from `--color-void-2` to `--color-bone` via opacity only (no blur — blur is expensive and looks like a template). The two lines stagger by 140ms. Below: a full-bleed rule, then one mono row:
+**Mechanic — dawn.** The page loads black. Over ~1.4s the single off-frame bloom rises behind the wordmark and the letters resolve out of the night ground via opacity only (no blur — blur is expensive and looks like a template). The two lines stagger by 140ms. Below: a full-bleed rule, then one mono row:
 
 > `SOLE WITNESS · NO COMMITTEE · ONGOING`
 
@@ -221,14 +223,14 @@ Copy (editable, but this is the register):
 ### `IV — THE RECORD`
 Prophecy without receipts is noise. A ledger of claims and what happened to them.
 
-**Mechanic — the rule that draws itself.** Rows are full-bleed, hairline-separated. Each row is a three-part grid: `mono date · the claim (text) · outcome (mono, right-aligned)`. As a row enters view, its hairline draws from left to right over 900ms and the row's copy lifts 12px into place. Rows stagger by 80ms. On hover, the row's background lifts to `--color-void-2` and the outcome shifts to `--color-light`.
+**Mechanic — the rule that draws itself.** Rows sit in a framed night-2 panel under a Date · Claim · Outcome header, hairline-separated. Each row is a three-part grid: `date · the claim (serif) · outcome (right-aligned)`. As a row enters view, its hairline draws from left to right over 900ms and the row's copy lifts 12px into place. Rows stagger by 80ms. On hover, the row darkens to `--color-night` and the outcome shifts to ember.
 
 Outcomes are one of exactly three mono words: `KEPT` · `LATE` · `OPEN`. **At least one entry must be `LATE`.** A ledger with no failures is a brochure, and the whole page collapses if this section isn't honest.
 
 > **TODO(owner):** 5–8 real entries. Ask for them before building this section. Required shape per entry: the date the claim was made, the claim in ≤ 12 words, and the honest outcome. Until they arrive, use clearly-labelled placeholder rows — do not invent plausible-sounding fake ones, they will end up shipped.
 
 ### `V — THE DISCIPLINE`
-**Mechanic — inversion.** The only light block on the site: ground flips to `--color-bone`, type to `--color-void`. Full-bleed, sharp edges, no transition ramp — the flip is abrupt on purpose, and it lands like a page turn. Grain stays; vignette is suppressed here.
+**Mechanic — inversion.** The only light block on the site: ground flips to `--color-stone`, type to `--color-night`. Full-bleed, sharp edges, no transition ramp — the flip is abrupt on purpose, and it lands like a page turn. Grain stays; vignette is suppressed here.
 
 Five laws, each a single line, mono roman numeral + display-m text, generously spaced, hairline between each:
 
@@ -269,7 +271,7 @@ Nothing else. No copyright block, no nav, no "built with".
 **The treatment (apply once, bake into the file — do not do this in CSS `filter`, it costs paint):**
 
 1. Desaturate fully.
-2. Crush the blacks — the darkest 20% of the histogram collapses to `--color-void`, so the image bleeds into the ground with no visible edge.
+2. Crush the blacks — the darkest 20% of the histogram collapses to `--color-night`, so the image bleeds into the ground with no visible edge.
 3. Cap the highlights at ~65% luminance. Nothing in an image may be brighter than the thesis line.
 4. Raise contrast in the midtones; the result should read as one or two shapes, not as detail.
 5. Export AVIF + WebP, serve via `next/image` with explicit `sizes` and dimensions. `priority` on nothing (there is no above-fold image).
@@ -328,12 +330,13 @@ src/
     sitemap.ts  robots.ts  opengraph-image.tsx  not-found.tsx  icon.svg
   components/
     Mark.tsx            the eclipse, inline SVG
-    Rule.tsx  Index.tsx  Reveal.tsx  Seal.tsx
+    Masthead.tsx        the running head above the opening
+    Index.tsx  Reveal.tsx  Seal.tsx
     movements/
       Opening.tsx  Claim.tsx  Terms.tsx  Record.tsx  Discipline.tsx  Witness.tsx
       *.module.css      bespoke mechanics live beside their movement
   content/
-    terms.ts  record.ts  discipline.ts  witness.ts  links.ts
+    terms.ts  record.ts  discipline.ts  witness.ts  links.ts  contents.ts
   lib/
     tokens.ts           THE single token source. Nothing else declares a colour
     useInView.ts
