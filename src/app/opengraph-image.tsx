@@ -4,6 +4,9 @@ import { join } from 'node:path'
 import { color } from '@/lib/tokens'
 import { THESIS } from '@/content/site'
 
+// Rendered once at build time (also required by the static export).
+export const dynamic = 'force-static'
+
 export const alt = 'One Man Prophecy'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'

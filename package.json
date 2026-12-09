@@ -8,6 +8,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "build:static": "STATIC_EXPORT=1 next build --webpack",
     "check": "node scripts/check-page.mjs"
   },
   "dependencies": {

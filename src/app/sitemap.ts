@@ -1,6 +1,9 @@
 import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/content/site'
 
+// Rendered once at build time (also required by the static export).
+export const dynamic = 'force-static'
+
 /**
  * One route, so one entry. The URL comes from the same constant as
  * `metadataBase`, the JSON-LD and robots.ts, which is the only way to be sure
