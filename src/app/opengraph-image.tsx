@@ -20,17 +20,16 @@ export const contentType = 'image/png'
  *   and no class support — inline styles are the only styling that exists here.
  *   The ban on `style={{}}` is about token objects leaking into the page, and
  *   this never reaches the page.
- * - It reads TTFs from assets/ rather than using the woff2 that next/font
- *   produces. Satori cannot parse woff2, and it cannot parse a variable font
- *   either — handed the 4-axis Fraunces it throws on a missing glyph table.
- *   The file here is a static instance pinned at opsz 144 / wght 500, which is
- *   the display cut the wordmark uses anyway. These two files are build-time
- *   input only; they are not served and not in the runtime dependency list.
+ * - It reads static TTFs from assets/ rather than the woff2 that next/font
+ *   produces. Satori cannot parse woff2 or variable fonts, so these are static
+ *   instances: Newsreader Light roman and italic at the display optical size,
+ *   and Inter Medium for the label line. Build-time input only; not served.
  */
 export default async function OpengraphImage() {
-  const [fraunces, mono] = await Promise.all([
-    readFile(join(process.cwd(), 'assets/Fraunces-Display.ttf')),
-    readFile(join(process.cwd(), 'assets/IBMPlexMono-Regular.ttf')),
+  const [roman, italic, inter] = await Promise.all([
+    readFile(join(process.cwd(), 'assets/Newsreader-Light.ttf')),
+    readFile(join(process.cwd(), 'assets/Newsreader-LightItalic.ttf')),
+    readFile(join(process.cwd(), 'assets/Inter-Medium.ttf')),
   ])
 
   return new ImageResponse(
@@ -42,51 +41,54 @@ export default async function OpengraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: color.void,
-          padding: '68px 72px',
-          fontFamily: 'Fraunces',
+          backgroundColor: color.night,
+          padding: '64px 72px',
+          fontFamily: 'Newsreader',
         }}
       >
-        {/* The eclipse, drawn the same way it is drawn on the page. */}
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
-          <circle
-            cx="12"
-            cy="12"
-            r="7.25"
-            stroke={color.seal}
-            strokeWidth="1"
-          />
-          <path d="M0.75 12H23.25" stroke={color.seal} strokeWidth="1" />
-        </svg>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            fontFamily: 'Inter',
+            fontSize: 18,
+            letterSpacing: '0.18em',
+            textTransform: 'uppercase',
+            color: color.mist,
+          }}
+        >
+          {/* The eclipse, drawn the same way it is drawn on the page. */}
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+            <circle
+              cx="12"
+              cy="12"
+              r="7.25"
+              stroke={color.ember}
+              strokeWidth="1"
+            />
+            <path d="M0.75 12H23.25" stroke={color.ember} strokeWidth="1" />
+          </svg>
+          <div style={{ display: 'flex' }}>Ongoing · MMXXVI</div>
+        </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div
-            style={{
-              display: 'flex',
-              fontSize: 96,
-              letterSpacing: '-0.035em',
-              color: color.bone,
-              textTransform: 'uppercase',
-              lineHeight: 1,
-            }}
-          >
-            One Man
-          </div>
-          <div
-            style={{
-              display: 'flex',
-              fontSize: 124,
-              letterSpacing: '-0.048em',
-              color: color.bone,
-              textTransform: 'uppercase',
-              lineHeight: 1,
-            }}
-          >
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            fontSize: 150,
+            lineHeight: 0.9,
+            letterSpacing: '-0.035em',
+            color: color.stone,
+          }}
+        >
+          <div style={{ display: 'flex' }}>One Man</div>
+          <div style={{ display: 'flex', fontStyle: 'italic', color: color.ember }}>
             Prophecy
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           <div
             style={{
               display: 'flex',
@@ -98,10 +100,9 @@ export default async function OpengraphImage() {
           <div
             style={{
               display: 'flex',
-              fontFamily: 'IBM Plex Mono',
-              fontSize: 21,
-              letterSpacing: '0.02em',
-              color: color.boneDim,
+              fontStyle: 'italic',
+              fontSize: 34,
+              color: color.stone,
             }}
           >
             {THESIS}
@@ -112,8 +113,9 @@ export default async function OpengraphImage() {
     {
       ...size,
       fonts: [
-        { name: 'Fraunces', data: fraunces, style: 'normal', weight: 400 },
-        { name: 'IBM Plex Mono', data: mono, style: 'normal', weight: 400 },
+        { name: 'Newsreader', data: roman, style: 'normal', weight: 300 },
+        { name: 'Newsreader', data: italic, style: 'italic', weight: 300 },
+        { name: 'Inter', data: inter, style: 'normal', weight: 500 },
       ],
     }
   )

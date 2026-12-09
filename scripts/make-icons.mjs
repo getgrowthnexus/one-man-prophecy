@@ -17,10 +17,10 @@ import { fileURLToPath } from 'node:url'
 
 const APP = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'app')
 
-// --color-void and --color-seal. Kept in sync with src/lib/tokens.ts by hand;
+// --color-night and --color-ember. Kept in sync with src/lib/tokens.ts by hand;
 // a static binary cannot import the token file.
-const VOID = [5, 5, 5]
-const SEAL = [180, 146, 76]
+const VOID = [14, 20, 36]
+const SEAL = [240, 160, 112]
 
 /* --- geometry, in the icon.svg 24x24 coordinate space ---------------------- */
 

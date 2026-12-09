@@ -1,3 +1,4 @@
+import { Masthead } from '@/components/Masthead'
 import { Seal } from '@/components/Seal'
 import { Claim } from '@/components/movements/Claim'
 import { Discipline } from '@/components/movements/Discipline'
@@ -8,7 +9,8 @@ import { Witness } from '@/components/movements/Witness'
 import { SITE_HANDLE, SITE_NAME, SITE_URL, THESIS } from '@/content/site'
 
 /**
- * One route. One scroll. Six movements. There is no second page and no nav,
+ * One route. One scroll. Six movements. There is no second page; the masthead
+ * is a running head, the contents list in the opening is a book's contents,
  * and the footer is a seal rather than a sitemap.
  *
  * Every component below is a server component. Nothing here ships JavaScript.
@@ -59,6 +61,8 @@ export default function Page() {
           __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
         }}
       />
+
+      <Masthead />
 
       <main id="main" className="above">
         <Opening />

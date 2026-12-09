@@ -1,16 +1,14 @@
 import { Mark } from '@/components/Mark'
-import { Rule } from '@/components/Rule'
 import { SITE_HANDLE } from '@/content/site'
 import styles from './seal.module.css'
 
 /**
  * The footer, which is a seal and not a sitemap. One hairline, the eclipse, one
- * mono line. No copyright block, no navigation, no "built with".
+ * label line. No copyright block, no navigation, no "built with".
  */
 export function Seal() {
   return (
-    <footer className={styles.seal}>
-      <Rule bleed />
+    <footer className={`page ${styles.seal}`}>
       <div className={styles.row}>
         <Mark size={22} />
         <p className={styles.line}>

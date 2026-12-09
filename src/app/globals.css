@@ -1,16 +1,16 @@
 @import 'tailwindcss';
 
 /* ---------------------------------------------------------------------------
-   TOKENS
+   TOKENS — Nocturne
 
    Mirrored in src/lib/tokens.ts. Nothing else in the codebase declares a
    colour, a type size, or an easing curve.
 
    The `*: initial` lines wipe Tailwind's defaults. This is deliberate and it is
    load-bearing: after them there is no `rounded-lg`, no `shadow-md`, no
-   `text-4xl`, and no `bg-slate-700` in the language. The brief's zero-radius
-   and zero-shadow rules stop being a discipline anyone has to remember and
-   become a build error.
+   `text-4xl`, and no `bg-slate-700` in the language. The zero-radius and
+   zero-shadow rules stop being a discipline anyone has to remember and become
+   a build error.
 --------------------------------------------------------------------------- */
 
 @theme {
@@ -23,38 +23,42 @@
   --drop-shadow-*: initial;
   --blur-*: initial;
 
-  /* Void, bone, light, seal */
-  --color-void: #050505;
-  --color-void-2: #0d0d0c;
-  --color-bone: #e8e4dc;
-  --color-bone-dim: #a5a09a;
-  --color-ash: #6a6660;
-  --color-rule: #23221f;
-  --color-light: #ffffff;
-  --color-seal: #b4924c;
+  /* Night, stone, mist, ember */
+  --color-night: #0e1424;
+  --color-night-2: #131b30;
+  --color-rule: #26304a;
+  --color-stone: #e6e1d3;
+  --color-stone-dim: #c9c5b8;
+  --color-mist: #9aa0b4;
+  --color-ember: #f0a070;
+
+  /* The one light block (V — THE DISCIPLINE) */
+  --color-ember-deep: #b5562a;
+  --color-ink-dim: #4a5270;
+  --color-rule-light: #c4bfb1;
 
   /* Fluid scale */
-  --text-display-xl: clamp(3.5rem, 15vw, 15rem);
-  --text-display-xl--line-height: 0.82;
+  --text-display-xl: clamp(4.5rem, 12.5vw, 12.25rem);
+  --text-display-xl--line-height: 0.88;
   --text-display-xl--letter-spacing: -0.035em;
 
-  --text-display-l: clamp(2.25rem, 6vw, 5.5rem);
-  --text-display-l--line-height: 1.08;
-  --text-display-l--letter-spacing: -0.02em;
+  --text-display-l: clamp(2.5rem, 5.2vw, 4.5rem);
+  --text-display-l--line-height: 1.1;
+  --text-display-l--letter-spacing: -0.015em;
 
-  --text-display-m: clamp(1.75rem, 3.5vw, 3rem);
-  --text-display-m--line-height: 1.16;
-  --text-display-m--letter-spacing: -0.012em;
+  --text-display-m: clamp(1.75rem, 3.4vw, 2.875rem);
+  --text-display-m--line-height: 1.15;
+  --text-display-m--letter-spacing: -0.01em;
 
-  --text-body-l: clamp(1.125rem, 1.5vw, 1.375rem);
-  --text-body-l--line-height: 1.6;
+  --text-body-l: clamp(1.375rem, 2.3vw, 1.875rem);
+  --text-body-l--line-height: 1.45;
 
   --text-body: 1.0625rem;
   --text-body--line-height: 1.7;
 
   --text-meta: 0.75rem;
-  --text-meta--line-height: 1.4;
-  --text-meta--letter-spacing: 0.14em;
+  --text-meta--line-height: 1.5;
+  --text-meta--letter-spacing: 0.18em;
 
   /* Motion — slow, weighted, few */
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
@@ -64,13 +68,12 @@
 
   /* Measure */
   --measure-body: 58ch;
-  --measure-thesis: 20ch;
+  --measure-thesis: 17ch;
 }
 
 @theme inline {
-  --font-display: var(--font-fraunces);
-  --font-sans: var(--font-plex-sans);
-  --font-mono: var(--font-plex-mono);
+  --font-display: var(--font-newsreader);
+  --font-sans: var(--font-inter);
 }
 
 /* ---------------------------------------------------------------------------
@@ -81,18 +84,20 @@
   color-scheme: dark;
 
   /* The one number that tunes the grain. See .grain below. */
-  --grain-opacity: 0.055;
+  --grain-opacity: 0.04;
 
-  /* Page gutter. 1rem at 320px so the wordmark still fits edge to edge. */
-  --pad: clamp(1rem, 5vw, 5rem);
+  /* Page gutter. */
+  --pad: clamp(1.25rem, 5vw, 4rem);
+
+  /* The page column. Every section lines up on it. */
+  --page: 77.5rem;
 
   /*
    * Paint order, declared once so it can be reasoned about:
    *   0  bloom          the single off-frame light
-   *   1  movements      everything on the void ground
+   *   1  movements      everything on the night ground
    *   2  vignette       darkens the edges of 0 and 1
-   *   3  the light block  V — THE DISCIPLINE, which sits ABOVE the vignette
-   *                       so the inversion is not dirtied at its corners
+   *   3  the light block  V — THE DISCIPLINE, above the vignette
    *   4  grain          over everything, including the light block
    */
   --z-bloom: 0;
@@ -103,38 +108,31 @@
 }
 
 html {
-  background-color: var(--color-void);
-  /* The ground extends past the document on overscroll. */
+  background-color: var(--color-night);
   overscroll-behavior-y: none;
 }
 
 body {
   position: relative;
   min-height: 100svh;
-  background-color: var(--color-void);
-  color: var(--color-bone);
+  background-color: var(--color-night);
+  color: var(--color-stone);
   font-family: var(--font-sans);
   font-size: var(--text-body);
   line-height: 1.7;
-  /* Light type on a dark ground optically thins. 450 is the floor here. */
-  font-weight: 450;
+  font-weight: 400;
   font-synthesis-weight: none;
   text-rendering: optimizeLegibility;
-  /*
-   * Deliberately NOT `-webkit-font-smoothing: antialiased`. On a dark ground it
-   * makes bone type thinner and greyer, which is the opposite of what this page
-   * needs. Leave the platform default.
-   */
 }
 
 ::selection {
-  background-color: var(--color-seal);
-  color: var(--color-void);
+  background-color: var(--color-ember);
+  color: var(--color-night);
 }
 
-/* Never removed. 2px seal at 3px offset, everywhere, forever. */
+/* Never removed. 2px ember at 3px offset, everywhere. */
 :focus-visible {
-  outline: 2px solid var(--color-seal);
+  outline: 2px solid var(--color-ember);
   outline-offset: 3px;
 }
 
@@ -144,23 +142,53 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
-   TEXTURE — grain, vignette, bloom
+   THE GRID
 
-   Depth comes from these three plus hairlines. Zero box-shadow, zero radius,
-   zero gradients beyond the vignette and the single bloom.
+   One structure for the whole page: a margin (cols 1–3) that holds a section's
+   numeral and name, and a content column (cols 4–12) that holds the section.
+   Below 56rem the margin folds into a single row above the content.
+--------------------------------------------------------------------------- */
+
+.page {
+  width: 100%;
+  max-width: calc(var(--page) + var(--pad) * 2);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.margin {
+  grid-column: 1 / span 3;
+}
+
+.content {
+  grid-column: 4 / span 9;
+}
+
+@media (max-width: 56rem) {
+  .margin,
+  .content {
+    grid-column: 1 / -1;
+  }
+
+  .margin {
+    margin-bottom: 1.75rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   TEXTURE — grain, vignette, bloom
 --------------------------------------------------------------------------- */
 
 /*
  * Grain. A static feTurbulence tile, ~330 bytes as a data URI, fixed to the
- * viewport and never animated.
- *
- * Note on blend mode: the brief specifies `mix-blend-mode: overlay` at 3-4%.
- * Overlay against a backdrop this dark is mathematically inert — with a
- * backdrop luminance of 0.02, overlay caps the result at 2 x 0.02 x source,
- * so at 3.5% opacity the grain moves the ground by under 0.2% and you see
- * nothing at all. Normal blend at a low opacity is what actually produces
- * visible film grain on void. Flip `mix-blend-mode` back to overlay if you
- * want to see the difference for yourself.
+ * viewport and never animated. Normal blend at low opacity: overlay is inert
+ * against a ground this dark.
  */
 .grain {
   position: fixed;
@@ -173,31 +201,24 @@ body {
   background-repeat: repeat;
 }
 
-/* One fixed radial. If you can see where it starts, it is too strong. */
+/* One fixed radial. Softer than on black: the blue ground carries its own depth. */
 .vignette {
   position: fixed;
   inset: 0;
   z-index: var(--z-vignette);
   pointer-events: none;
   background: radial-gradient(
-    118% 88% at 50% 40%,
-    transparent 42%,
-    rgb(0 0 0 / 0.42) 78%,
-    rgb(0 0 0 / 0.62) 100%
+    120% 90% at 50% 40%,
+    transparent 50%,
+    rgb(4 7 14 / 0.28) 82%,
+    rgb(4 7 14 / 0.45) 100%
   );
 }
 
 /*
- * The bloom. ONE per page, not one per section — it lives here, at the top of
- * the document, so a second one cannot be added by accident. A single light
- * source just off the top of the frame, washing down over the wordmark.
- */
-/*
  * The clipping frame for the bloom. `overflow: clip` and not `hidden` — hidden
- * would make this a scroll container, and a scroll container here is the kind
- * of thing that quietly changes which element a `view()` timeline resolves
- * against. One viewport tall is enough: the gradient reaches full transparency
- * well above 100svh at every aspect ratio, so nothing visible is cut.
+ * would make this a scroll container, which changes which element a `view()`
+ * timeline resolves against.
  */
 .bloomFrame {
   position: absolute;
@@ -208,6 +229,7 @@ body {
   pointer-events: none;
 }
 
+/* The bloom. ONE per page: a cool light just off the top of the frame. */
 .bloom {
   position: absolute;
   top: -46vmax;
@@ -218,24 +240,18 @@ body {
   pointer-events: none;
   background: radial-gradient(
     closest-side at 50% 50%,
-    rgb(255 255 255 / 0.062),
-    rgb(255 255 255 / 0.028) 42%,
-    rgb(255 255 255 / 0.008) 66%,
+    rgb(214 224 255 / 0.07),
+    rgb(214 224 255 / 0.03) 42%,
+    rgb(214 224 255 / 0.008) 66%,
     transparent 78%
   );
-  /*
-   * Dawn. The light rises behind the wordmark as the page loads. `translate`
-   * handles the centring and `transform` handles the motion, so the two never
-   * fight over the same property.
-   */
   animation: bloom-rise var(--duration-slow) var(--ease-enter) both;
 }
 
 /*
  * `position: relative` with no z-index, deliberately — an auto z-index does not
  * open a stacking context, so a movement inside <main> can still raise itself
- * above the fixed vignette. Setting z-index here would trap them all below it
- * and V — THE DISCIPLINE could never be clean.
+ * above the fixed vignette.
  */
 .above {
   position: relative;
@@ -281,8 +297,8 @@ body {
 
 /*
  * The wordmark resolving out of the ground. It starts at 0.06 rather than 0 for
- * two reasons: bone at 6% over void renders as almost exactly --color-void-2,
- * which is the "letters resolve from void-2" the brief asks for; and Chrome
+ * two reasons: stone at 6% over night reads as a shape barely lifted off the
+ * ground, which is the dawn the opening wants; and Chrome
  * refuses to count a fully transparent element as an LCP candidate, so starting
  * at zero would push LCP out to the end of the animation.
  */
@@ -295,18 +311,7 @@ body {
   }
 }
 
-/* The scroll cue. A hairline that grows and recedes, and never bounces. */
-@keyframes breathe {
-  0%,
-  100% {
-    transform: scaleY(0.15);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
-
-/* II — THE CLAIM. Light, not colour: white type dimmed and then raised. */
+/* II — THE CLAIM. Light, not colour: stone type dimmed and then raised. */
 @keyframes illuminate {
   from {
     opacity: 0.4;
@@ -372,11 +377,12 @@ body {
   top: 0;
   z-index: 10;
   padding: 0.75rem 1rem;
-  background-color: var(--color-void-2);
-  color: var(--color-bone);
-  font-family: var(--font-mono);
+  background-color: var(--color-night-2);
+  color: var(--color-stone);
+  font-family: var(--font-sans);
   font-size: var(--text-meta);
-  letter-spacing: 0.14em;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 

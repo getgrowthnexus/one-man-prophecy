@@ -4,51 +4,55 @@ import { links } from '@/content/links'
 import { witness } from '@/content/witness'
 import styles from './witness.module.css'
 
+/** A trailing arrow in a label is drawn as its own ember glyph, not as text. */
+function split(label: string): { text: string; arrow: string } {
+  return label.endsWith(' →')
+    ? { text: label.slice(0, -2), arrow: '→' }
+    : { text: label, arrow: '↗' }
+}
+
 /**
  * VI — THE WITNESS
- * Mechanic: the return. Back to void, centred, narrow measure, quiet — the
- * only movement that pulls inward instead of running to the edges.
+ * The closing paragraph in the content column and, beside it, the two links as
+ * ruled rows — the only way off the page.
  *
  * The first link is the entire identity of the site. It is deliberately the
- * plainest thing on the page: no label, no explanation, no "portfolio". Anyone
- * who wants the name can go and find it.
- *
- * Shipped without the optional portrait. §7 says this section is stronger empty
- * than mediocre, and no image has been treated for it.
+ * plainest thing on the page: no label, no explanation, no "portfolio".
  */
 export function Witness() {
   return (
-    <section className={styles.witness} aria-labelledby="witness-index">
-      <div className={styles.head}>
-        <Index numeral="VI" label="The Witness" id="witness-index" />
-      </div>
-
-      <Reveal className={styles.body}>
-        <div className={styles.prose}>
-          {witness.map((line, i) => (
-            <p key={i} className={styles.paragraph}>
-              {line}
-            </p>
-          ))}
+    <section id="witness" className={`page ${styles.witness}`} aria-labelledby="witness-index">
+      <div className={`grid ${styles.inner}`}>
+        <div className="margin">
+          <Index numeral="VI" label="The Witness" id="witness-index" />
         </div>
 
+        <Reveal className={styles.prose}>
+          <p className={styles.paragraph}>{witness.join(' ')}</p>
+        </Reveal>
+
         <ul className={styles.links}>
-          {links.map((link) => (
-            <li key={link.href}>
-              <a
-                className={styles.link}
-                href={link.href}
-                {...(link.external
-                  ? { target: '_blank', rel: 'noopener noreferrer' }
-                  : {})}
-              >
-                <span className={styles.label}>{link.label}</span>
-                <span className={styles.underline} aria-hidden="true" />
-              </a>
-            </li>
-          ))}
+          {links.map((link) => {
+            const { text, arrow } = split(link.label)
+            return (
+              <li key={link.href}>
+                <a
+                  className={styles.link}
+                  href={link.href}
+                  {...(link.external
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
+                >
+                  <span>{text}</span>
+                  <span className={styles.arrow} aria-hidden="true">
+                    {arrow}
+                  </span>
+                </a>
+              </li>
+            )
+          })}
         </ul>
-      </Reveal>
+      </div>
     </section>
   )
 }

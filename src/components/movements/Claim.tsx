@@ -3,47 +3,44 @@ import { THESIS } from '@/content/site'
 import styles from './claim.module.css'
 
 const WORDS = THESIS.split(' ')
+/** "come true." — the last two words are the obligation, and they carry the ember. */
+const EMBER_FROM = WORDS.length - 2
 
 /**
  * II — THE CLAIM
- * Mechanic: illumination. The thesis is set word by word and each word is
- * raised to full light as it crosses the viewport centre, scroll-linked, then
- * dimmed again on the way back up.
+ * The thesis, alone in the content column, in light italic. Each word is
+ * raised to full strength as the section crosses the viewport, scroll-linked,
+ * and dimmed again on the way back up.
  *
- * Two things make this work without a single byte of JavaScript:
- *
- * 1. The section names a `view-timeline`, and every word reads from it. A word
- *    is only a few pixels tall, so its own `view()` timeline would resolve in
- *    almost no scroll distance; borrowing the section's spreads the sweep over
- *    the full two-viewport pass and lets the words be staggered against each
- *    other by shifting their ranges (see claim.module.css).
- *
- * 2. The words are white the whole time and only their opacity moves. The brief
- *    permits transform and opacity and nothing else, so lifting ash to light by
- *    animating `color` was not available — but white at 40% over void resolves
- *    to #696969, which is the ash the unlit state wants, and it clears AA as
- *    large text at 3.7:1. One text node, no duplicated markup for screen
- *    readers, no banned property.
+ * Zero JavaScript: the section publishes a `view-timeline` and every word
+ * animates against it (a word's own box is too short to spread the sweep), and
+ * only opacity moves — the words are their final colour throughout.
  */
 export function Claim() {
   return (
     <section
-      className={styles.claim}
+      id="claim"
+      className={`page ${styles.claim}`}
       aria-labelledby="claim-index"
       data-thesis="true"
     >
-      <div className={styles.head}>
-        <Index numeral="II" label="The Claim" id="claim-index" />
-      </div>
+      <div className={`grid ${styles.inner}`}>
+        <div className="margin">
+          <Index numeral="II" label="The Claim" id="claim-index" />
+        </div>
 
-      <p className={styles.line}>
-        {WORDS.map((word, i) => (
-          <span key={`${word}-${i}`} className={styles.word}>
-            {word}
-            {i < WORDS.length - 1 ? ' ' : ''}
-          </span>
-        ))}
-      </p>
+        <p className={`content ${styles.line}`}>
+          {WORDS.map((word, i) => (
+            <span
+              key={`${word}-${i}`}
+              className={`${styles.word} ${i >= EMBER_FROM ? styles.ember : ''}`}
+            >
+              {word}
+              {i < WORDS.length - 1 ? ' ' : ''}
+            </span>
+          ))}
+        </p>
+      </div>
     </section>
   )
 }
