@@ -1,42 +1,31 @@
 import type { Metadata, Viewport } from 'next'
-import { Fraunces, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
+import { Inter, Newsreader } from 'next/font/google'
 import { SITE_NAME, SITE_URL, THESIS } from '@/content/site'
 import './globals.css'
 
 /*
- * Fraunces is variable. `wght` ships by default; `opsz` is requested so the
- * optical-size axis can be set honestly at display sizes, and `WONK` so the
- * wordmark — and only the wordmark — can take it. `SOFT` is deliberately not
- * requested: it is unused, and every axis costs bytes on the critical path.
+ * Newsreader is variable in weight and optical size, and the page uses both
+ * romans and italics: the wordmark's "Prophecy", the thesis, the numerals.
+ * `opsz` is requested so display sizes get the display cut rather than the
+ * text cut scaled up.
  */
-const fraunces = Fraunces({
+const newsreader = Newsreader({
   subsets: ['latin'],
   display: 'swap',
-  axes: ['opsz', 'WONK'],
-  variable: '--font-fraunces',
+  style: ['normal', 'italic'],
+  axes: ['opsz'],
+  variable: '--font-newsreader',
 })
 
 /*
- * Not preloaded. Nothing above the fold is set in Plex Sans — the opening is
- * the wordmark in Fraunces and one mono row — so preloading it would put ~39 KB
- * on the critical path to style copy nobody has scrolled to yet.
+ * Body and labels. Above the fold Inter sets only the masthead line and the
+ * labels, so it is not preloaded: the wordmark is the LCP and it is Newsreader.
  */
-const plexSans = IBM_Plex_Sans({
+const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   preload: false,
-  variable: '--font-plex-sans',
-})
-
-/*
- * IBM Plex Mono has no variable cut on Google Fonts, so the weights have to be
- * named. 400 for metadata rows, 500 for indices and the seal.
- */
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  display: 'swap',
-  variable: '--font-plex-mono',
+  variable: '--font-inter',
 })
 
 export const metadata: Metadata = {
@@ -92,7 +81,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'dark',
-  themeColor: '#050505',
+  themeColor: '#0e1424',
 }
 
 export default function RootLayout({
@@ -103,7 +92,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${plexSans.variable} ${plexMono.variable}`}
+      className={`${newsreader.variable} ${inter.variable}`}
     >
       <body>
         <a href="#main" className="skip">
