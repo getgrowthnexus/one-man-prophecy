@@ -1,5 +1,4 @@
 import type { NextConfig } from 'next'
-import { SITE_URL } from './src/content/site'
 
 const isDev = process.env.NODE_ENV === 'development'
 
@@ -46,7 +45,7 @@ const csp = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  ...(isStaticExport ? { output: 'export' as const } : { headers, redirects }),
+  ...(isStaticExport ? { output: 'export' as const } : { headers }),
 }
 
 async function headers() {
@@ -68,23 +67,6 @@ async function headers() {
           value: 'max-age=63072000; includeSubDomains; preload',
         },
       ],
-    },
-  ]
-}
-
-/**
- * One canonical host: www (SITE_URL). Without this the bare domain serves the
- * same page and search engines have to guess which to index. The static export
- * does the same in public/.htaccess. If the host also redirects between the
- * two, it must point the same way (to www) or they loop.
- */
-async function redirects() {
-  return [
-    {
-      source: '/:path*',
-      has: [{ type: 'host' as const, value: new URL(SITE_URL).hostname.replace(/^www\./, '') }],
-      destination: `${SITE_URL}/:path*`,
-      permanent: true,
     },
   ]
 }
